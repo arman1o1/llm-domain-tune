@@ -1,0 +1,38 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode and caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment files containing keys/secrets
+.env
+.env.*
+
+# Agent configs and telemetry logs
+.agents/
+.gemini/
+*.webm
+*.log
+
+# Application database artifacts
+*.db
+safety_audit.db
+
+# Editor and OS metadata
+.vscode/
+.idea/
+.project
+.pydevproject
+Thumbs.db
+.DS_Store
+
+# Generated results directory
+results/
