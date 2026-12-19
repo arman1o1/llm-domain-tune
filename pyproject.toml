@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-domain-tune"
+version = "0.2.0"
+description = "End-to-end QLoRA/LoRA fine-tuning, response parsing, and evaluation pipeline for biomedical QA (PubMedQA)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Arman" }
+]
+keywords = ["llm", "fine-tuning", "qlora", "lora", "pubmedqa", "peft", "trl", "evaluation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pandas>=2.0.0",
+    "rouge-score>=0.1.2",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "torch>=2.2.0",
+    "transformers>=4.41.0",
+    "peft>=0.11.0",
+    "trl>=0.8.6",
+    "datasets>=2.19.0",
+    "accelerate>=0.30.0",
+]
+qlora = [
+    "bitsandbytes>=0.43.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+    "mypy>=1.10.0",
+]
+all = [
+    "llm-domain-tune[ml,qlora,dev]",
+]
+
+[project.scripts]
+llm-domain-tune = "llm_domain_tune.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/arman1o1/llm-domain-tune"
+Repository = "https://github.com/arman1o1/llm-domain-tune"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+files = ["src", "run_pipeline.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
