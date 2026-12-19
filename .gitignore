@@ -4,27 +4,23 @@ venv/
 env/
 ENV/
 
-# Python bytecode and caches
+# Python bytecode, build artifacts, and caches
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 .ipynb_checkpoints/
 
 # Environment files containing keys/secrets
 .env
 .env.*
-
-# Agent configs and telemetry logs
-.agents/
-.gemini/
-*.webm
-*.log
-
-# Application database artifacts
-*.db
-safety_audit.db
 
 # Editor and OS metadata
 .vscode/
@@ -34,5 +30,6 @@ safety_audit.db
 Thumbs.db
 .DS_Store
 
-# Generated results directory
+# Generated results and logs
 results/
+*.log
